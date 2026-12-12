@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collector · also.here</title>
+<link rel="preload" href="../fonts/Marcellus-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face {
+  font-family: "Marcellus";
+  src: url("../fonts/Marcellus-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+html {
+  min-height: 100%;
+  background: linear-gradient(#fff3a6, #ffd761);
+}
+body {
+  margin: 0 auto;
+  padding: 12vh 5% 10vh;
+  max-width: 38em;
+  font: 14pt "Marcellus", Helvetica, Arial, sans-serif;
+  color: #1f6391;
+}
+h1 {
+  margin: 0 0 .5em;
+  font-size: 24pt;
+}
+p {
+  margin: 0 0 2em;
+  line-height: 1.5;
+}
+ol {
+  padding: 0 0 0 1.5em;
+  margin: 0 0 3em;
+}
+li {
+  margin: 0 0 1em;
+}
+a {
+  color: inherit;
+  font-weight: bold;
+  text-decoration: none;
+}
+a:hover {
+  font-style: italic;
+  text-decoration: underline dashed;
+}
+.shot {
+  display: block;
+  margin: 0 auto 2.5em;
+  text-align: center;
+}
+.shot img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid rgba(31, 99, 145, .3);
+}
+.shot:hover img {
+  border-color: #1f6391;
+}
+.note {
+  margin: 0 0 1em;
+  text-align: center;
+}
+.licenses {
+  margin: 0 0 2.5em;
+}
+.licenses img {
+  display: block;
+  margin: 0 auto .75em;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid rgba(31, 99, 145, .3);
+}
+h2 {
+  margin: 0 0 1em;
+  font-size: 16pt;
+}
+.ref {
+  margin: 0 0 1em;
+}
+
+  display: block;
+  font-size: 11pt;
+  opacity: .75;
+  overflow-wrap: anywhere;
+}
+.home {
+  font-weight: normal;
+}
+</style>
+</head>
+<body>
+<h1>Collector</h1>
+<p>Collect transit segments and share rides with others. Similar to Citibike station collector, and wandrer.earth exploration game.</p>
+<a class="shot" href="https://traewelling.de/" title="Träwelling"><img src="traewelling-en-route.png" width="1097" height="708" alt="Träwelling En Route page: a map of Germany with traveller avatars beside a list of live check-ins, such as an M43 bus in Berlin and ICE trains from Dortmund and Erfurt."></a>
+<a class="shot" href="https://traewelling.de/" title="Träwelling"><img src="traewelling-en-route-world.png" width="1096" height="682" alt="Träwelling En Route page zoomed out to a globe, with traveller avatars clustered over Europe and 186 active journeys, beside live check-ins such as an S46 in Berlin, a 368 bus near Prague and a 132 bus in Paris."></a>
+<p class="note">LA Metro data is not included due to missing licensing.</p>
+<div class="licenses">
+<img src="licenses-la-metro.png" width="958" height="162" alt="Feed list rows for US-CA: Los Angeles County Metropolitan Transportation Authority (bus and rail feeds) and Metrolink Trains, each marked No license information and Inactive.">
+<img src="licenses-phoenix.png" width="962" height="57" alt="Feed list row for US-AZ: City of Phoenix, us-az_valleymetro.gtfs.zip, licensed ODC-By-1.0 and marked Active.">
+</div>
+<p class="ref"><a href="https://dot.ca.gov/cal-itp/california-transit-data-guidelines">California Transit Data Guidelines</a><small>dot.ca.gov/cal-itp/california-transit-data-guidelines — Caltrans Cal-ITP</small></p>
+<a class="shot" href="https://dot.ca.gov/cal-itp/california-transit-data-guidelines" title="California Transit Data Guidelines"><img src="caltrans-gtfs-license-guideline.png" width="1131" height="447" alt="Caltrans guideline row: GTFS data should be retrievable without unreasonable legal requirements. The transit provider's website includes an open license that allows commercial use of GTFS data. Per the National Transit Database 2023 Policy Manual, NTD reporters are required to maintain a public domain GTFS dataset at a publicly accessible link."></a>
+<h2>Additional References</h2>
+<ol>
+<li><a href="https://wandrer.earth/">Wandrer</a><small>wandrer.earth — exploration game</small></li>
+<li><a href="https://github.com/Traewelling/traewelling">Träwelling source code</a><small>github.com/Traewelling/traewelling</small></li>
+<li><a href="https://traewelling.de/stationboard?stationId=169550607&amp;when=2026-12-01T03:25:02.967Z&amp;stationName=Union+Station">Träwelling station board: Union Station</a><small>traewelling.de/stationboard</small></li>
+<li><a href="https://help.traewelling.de/en/features/timetable/transitous/">Träwelling help: Transitous timetable</a><small>help.traewelling.de</small></li>
+<li><a href="https://transitous.org/">Transitous</a><small>transitous.org</small></li>
+<li><a href="https://github.com/public-transport/transitous/tree/main/feeds">Transitous feeds</a><small>github.com/public-transport/transitous</small></li>
+<li><a href="https://github.com/Traewelling/transitous-licenses/">Träwelling Transitous licenses</a><small>github.com/Traewelling/transitous-licenses</small></li>
+<li><a href="https://traewelling.de/debug/motis-sources">Träwelling MOTIS sources</a><small>traewelling.de/debug/motis-sources</small></li>
+<li><a href="https://social.coop/@transitous@en.osm.town">Transitous on Mastodon</a><small>@transitous@en.osm.town</small></li>
+</ol>
+<a class="home" href="../">← also.here</a>
+</body>
+</html>
