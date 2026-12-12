@@ -1,32 +1,32 @@
 const AVIARY_ORIGIN = "https://aviary.herebox.org";
-const SLNC_ORIGIN = "https://here.github.io";
+const PAGES_ORIGIN = "https://here.github.io";
 const SLNC_SOURCE_PATH = "/lax-slnc-transpo";
+// Everything outside /lax and /slnc is proxied live from this repo's GitHub
+// Pages site, so a push to main is all it takes to publish.
+const SITE_SOURCE_PATH = "/also.here";
 const AVIARY_ASSET = /^\/(?:$|index\.html$|datapackage\.json$|(?:maps|data|corridors)(?:\/|$))/;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request) {
     const url = new URL(request.url);
     const prefix = url.pathname.split("/", 2)[1];
-    if (prefix !== "lax" && prefix !== "slnc") {
-      return env.ASSETS.fetch(request);
-    }
-
     if (request.method !== "GET" && request.method !== "HEAD") {
       return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
     }
 
-    const mountPath = "/" + prefix;
-    if (url.pathname === mountPath) {
+    const isLax = prefix === "lax";
+    const isSlnc = prefix === "slnc";
+    const mountPath = isLax || isSlnc ? "/" + prefix : "";
+    if (mountPath && url.pathname === mountPath) {
       url.pathname += "/";
       return Response.redirect(url, 308);
     }
 
-    const isSlnc = prefix === "slnc";
-    const sourcePath = isSlnc ? SLNC_SOURCE_PATH : "";
-    const upstream = new URL(isSlnc ? SLNC_ORIGIN : AVIARY_ORIGIN);
+    const sourcePath = isLax ? "" : isSlnc ? SLNC_SOURCE_PATH : SITE_SOURCE_PATH;
+    const upstream = new URL(isLax ? AVIARY_ORIGIN : PAGES_ORIGIN);
     upstream.pathname = sourcePath + url.pathname.slice(mountPath.length);
     upstream.search = url.search;
-    if (!isSlnc && !AVIARY_ASSET.test(upstream.pathname)) {
+    if (isLax && !AVIARY_ASSET.test(upstream.pathname)) {
       return new Response("Not found", { status: 404 });
     }
 
