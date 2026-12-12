@@ -4,7 +4,7 @@ export default defineConfig({
 	worker: {
 		name: "also-here",
 		compatibilityDate: "2026-11-01",
-		entrypoint: "worker.js",
+		entrypoint: "cloudflare-worker.js",
 		domains: [
 			"also.here",
 		],
